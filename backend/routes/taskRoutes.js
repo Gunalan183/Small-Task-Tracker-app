@@ -2,6 +2,7 @@ const express = require('express');
 const {
   createTask,
   getTasks,
+  getTaskStats,
   getTaskById,
   updateTask,
   deleteTask,
@@ -20,6 +21,7 @@ router.use(authMiddleware);
 
 router.post('/', createTaskValidator, validateMiddleware, createTask);
 router.get('/', getTasks);
+router.get('/stats', getTaskStats);
 router.get('/:id', taskIdValidator, validateMiddleware, getTaskById);
 router.put('/:id', updateTaskValidator, validateMiddleware, updateTask);
 router.delete('/:id', taskIdValidator, validateMiddleware, deleteTask);
