@@ -2,6 +2,7 @@ const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
 const errorMiddleware = require('./middleware/errorMiddleware');
+const authRoutes = require('./routes/authRoutes');
 
 const app = express();
 
@@ -18,7 +19,8 @@ app.get('/api/health', (req, res) => {
   });
 });
 
-// TODO: mount authRoutes and taskRoutes in later phases
+app.use('/api/auth', authRoutes);
+// TODO: mount taskRoutes in a later phase
 
 // 404 handler
 app.use((req, res) => {
