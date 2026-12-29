@@ -8,7 +8,8 @@ const taskRoutes = require('./routes/taskRoutes');
 const app = express();
 
 app.use(helmet());
-app.use(cors());
+// Allow the deployed frontend origin(s); defaults to reflecting any origin in development
+app.use(cors({ origin: process.env.CLIENT_URL ? process.env.CLIENT_URL.split(',') : true }));
 app.use(express.json({ limit: '10kb' }));
 
 // Health check

@@ -107,6 +107,40 @@ The JWT is stored in `localStorage` and sent as an `Authorization: Bearer` heade
 
 Passwords are hashed with bcryptjs (cost 12) and never returned by the API. JWT secrets and DB credentials live only in `.env`, which is git-ignored.
 
+## Deployment
+
+### Backend → Render
+
+1. Push the repo to GitHub (done).
+2. On [render.com](https://render.com), create a **New → Web Service** and connect the repo.
+3. Settings:
+   - **Root Directory**: `backend`
+   - **Build Command**: `npm install`
+   - **Start Command**: `npm start`
+4. Add environment variables:
+   - `NODE_ENV=production`
+   - `MONGO_URI=<your MongoDB Atlas URI>`
+   - `JWT_SECRET=<long random string>`
+   - `JWT_EXPIRE=7d`
+   - `CLIENT_URL=https://<your-frontend>.vercel.app`
+5. Deploy — Render gives you a URL like `https://taskflow-api.onrender.com`.
+
+Note: Render's free tier sleeps after inactivity; the first request may take ~30s.
+
+### Frontend → Vercel
+
+1. On [vercel.com](https://vercel.com), **Add New → Project** and import the repo.
+2. Settings:
+   - **Root Directory**: `frontend`
+   - Framework preset: Vite (auto-detected)
+   - Build Command: `npm run build` · Output Directory: `dist`
+3. Add environment variable:
+   - `VITE_API_URL=https://<your-backend>.onrender.com/api`
+4. Deploy — you get `https://<project>.vercel.app`.
+5. After the Vercel URL is known, set `CLIENT_URL` on Render to that URL and redeploy.
+
+`frontend/vercel.json` already includes the SPA rewrite so React Router works on refresh.
+
 ## Database Indexes
 
 - `User.email` – unique index
