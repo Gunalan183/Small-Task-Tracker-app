@@ -52,8 +52,8 @@ export default function TaskForm({ open, onClose, onSaved, editingTask }) {
     'w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm';
 
   return (
-    <div className="fixed inset-0 z-20 flex items-center justify-center bg-black/40 p-4">
-      <div className="w-full max-w-lg bg-white rounded-xl shadow-xl p-6">
+    <div className="fixed inset-0 z-20 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4 animate-fade-in">
+      <div className="w-full max-w-lg bg-white rounded-2xl shadow-2xl p-6 animate-scale-in">
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-lg font-bold text-gray-900">
             {editingTask ? 'Edit Task' : 'New Task'}
