@@ -8,8 +8,9 @@ const taskRoutes = require('./routes/taskRoutes');
 const app = express();
 
 app.use(helmet());
-// Allow the deployed frontend origin(s); defaults to reflecting any origin in development
-app.use(cors({ origin: process.env.CLIENT_URL ? process.env.CLIENT_URL.split(',') : true }));
+// Reflect any origin. Auth uses Bearer tokens (not cookies), so wide-open
+// CORS does not expose ambient credentials.
+app.use(cors());
 app.use(express.json({ limit: '10kb' }));
 
 // Health check
