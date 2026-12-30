@@ -13,6 +13,7 @@ const baseURL = /\/api\/?$/.test(configured)
 
 const api = axios.create({ baseURL });
 
+//runs before each api request , attach JWT
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem('token');
   if (token) {
