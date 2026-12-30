@@ -8,6 +8,7 @@ const userResponse = (user) => ({
   createdAt: user.createdAt,
 });
 
+//reg the users 
 const register = async (req, res, next) => {
   try {
     const { name, email, password } = req.body;
@@ -34,6 +35,7 @@ const register = async (req, res, next) => {
   }
 };
 
+//login existing user
 const login = async (req, res, next) => {
   try {
     const { email, password } = req.body;
@@ -46,6 +48,7 @@ const login = async (req, res, next) => {
       });
     }
 
+    //Generate and return authentication tokens
     const token = generateToken(user._id);
 
     res.status(200).json({
@@ -59,6 +62,7 @@ const login = async (req, res, next) => {
   }
 };
 
+//verify the user credentials
 const getMe = async (req, res, next) => {
   try {
     const user = await User.findById(req.user.id);

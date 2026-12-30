@@ -1,3 +1,4 @@
+//defines the structure of User schema 
 const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
 

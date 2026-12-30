@@ -16,7 +16,7 @@ const authMiddleware = async (req, res, next) => {
 
     const user = await User.findById(decoded.id).select('-password');
     if (!user) {
-      return res.status(401).json({
+      return res.status(401).json({ 
         success: false,
         message: 'User no longer exists',
       });
@@ -25,7 +25,7 @@ const authMiddleware = async (req, res, next) => {
     req.user = user;
     next();
   } catch (error) {
-    if (error.name === 'TokenExpiredError') {
+    if (error.name === 'TokenExpiredError') { //reject the request if token is expired
       return res.status(401).json({
         success: false,
         message: 'Session expired. Please log in again.',

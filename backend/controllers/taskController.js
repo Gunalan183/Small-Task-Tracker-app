@@ -1,5 +1,6 @@
 const Task = require('../models/Task');
 
+// responsible for CRUD, filtering, sorting, pagination operations on tasks
 const createTask = async (req, res, next) => {
   try {
     const task = await Task.create({ ...req.body, user: req.user._id });
